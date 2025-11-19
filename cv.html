@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshini Patel K M - Resume</title>
+
+<!-- FIXED HTML2PDF VERSION -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+/* RESET */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#e8e8ff;
+    padding:20px;
+}
+
+.container{ max-width:1000px; margin:auto; }
+
+/* UPDATED BUTTON */
+.download-btn{
+    background:linear-gradient(135deg,#5a67d8,#7f9cf5);
+    color:white;
+    padding:15px 40px;
+    border:none;
+    border-radius:40px;
+    margin:auto;
+    display:block;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:1px;
+    box-shadow:0 10px 25px rgba(102,126,234,0.4);
+    transition:0.3s ease-in-out;
+}
+.download-btn:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 14px 30px rgba(102,126,234,0.6);
+}
+
+/* RESUME CARD */
+.resume{
+    background:white;
+    border-radius:18px;
+    box-shadow:0 12px 45px rgba(0,0,0,0.25);
+    overflow:hidden;
+}
+
+/* ENHANCED HEADER */
+.header-banner{
+    background:linear-gradient(120deg,#5a67d8,#6b76e8,#7f9cf5);
+    padding:45px 45px;
+    color:white;
+}
+.header-content{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+.profile-photo{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    border:6px solid rgba(255,255,255,0.7);
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.header-text h1{
+    font-size:42px;
+    font-weight:900;
+    letter-spacing:1px;
+}
+.title{
+    font-size:20px;
+    margin-bottom:15px;
+    font-weight:500;
+}
+.contact-info span{
+    background:rgba(255,255,255,0.2);
+    padding:10px 18px;
+    border-radius:25px;
+    backdrop-filter:blur(6px);
+}
+
+.resume-body{
+    padding:40px;
+}
+
+/* UPDATED SECTION HEADINGS */
+.section h2{
+    font-size:28px;
+    font-weight:900;
+    color:#5a67d8;
+    margin-bottom:18px;
+    position:relative;
+    padding-bottom:8px;
+}
+.section h2::after{
+    content:"";
+    width:70px;
+    height:4px;
+    background:linear-gradient(90deg,#5a67d8,#7f9cf5);
+    position:absolute;
+    bottom:0;
+    left:0;
+    border-radius:10px;
+}
+
+/* Summary */
+.summary{
+    background:#f5f7ff;
+    padding:22px;
+    border-left:6px solid #5a67d8;
+    border-radius:12px;
+    line-height:1.7;
+}
+
+/* Cards */
+.education-item,.project-item,.workshop-item{
+    padding:20px;
+    background:#fafaff;
+    border-left:5px solid #5a67d8;
+    border-radius:12px;
+    margin-bottom:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+.education-item h3,.project-item h3{
+    font-size:19px;
+    font-weight:700;
+}
+.meta{
+    font-size:14px;
+    color:#777;
+    margin-top:5px;
+}
+
+/* Skills */
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+.skill-category{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(90,103,216,0.15);
+    border-top:4px solid #5a67d8;
+}
+.skill-category h4{
+    color:#5a67d8;
+    margin-bottom:10px;
+    font-size:18px;
+}
+.skill-category li{
+    margin-bottom:6px;
+    font-size:14px;
+}
+
+/* **UPDATED SOFT SKILLS — MORE ATTRACTIVE** */
+.soft-skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+.soft-skills span{
+    background:linear-gradient(135deg,#5a67d8,#7f9cf5);
+    color:white;
+    padding:12px 22px;
+    border-radius:30px;
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    box-shadow:0 6px 18px rgba(102,126,234,0.35);
+    transition:0.3s;
+}
+.soft-skills span:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:0 8px 22px rgba(102,126,234,0.55);
+}
+
+/* Achievements */
+.achievements-list{
+    background:#fafaff;
+    padding:20px;
+    border-radius:12px;
+}
+
+.hobby-item{
+    padding:12px;
+    background:#fafaff;
+    border-radius:12px;
+    margin-bottom:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.05);
+}
+
+.languages-list span{
+    background:#dfe3ff;
+    padding:10px 20px;
+    border-radius:25px;
+    margin-right:10px;
+    font-weight:600;
+}
+
+.declaration{
+    background:#f5f7ff;
+    padding:18px;
+    border-left:6px solid #5a67d8;
+    border-radius:12px;
+    font-style:italic;
+}
+
+@media print{
+    body{ background:white !important; }
+    .download-btn{ display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<button class="download-btn" onclick="downloadPDF()">📥 Download Resume</button>
+
+<div class="resume" id="resume">
+
+    <div class="header-banner">
+        <div class="header-content">
+            <img src="harsh.jpg" class="profile-photo">
+            <div class="header-text">
+                <h1>Harshini Patel K M</h1>
+                <div class="title">3rd Year B.E. Computer Science & Engineering</div>
+                <div class="contact-info">
+                    <span>📧 hemithapatel@gmail.com</span>
+                    <span>📱 9901950949</span>
+                    <span>📍 Hassan, Karnataka</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="resume-body">
+
+        <div class="section">
+            <h2>Career Objective</h2>
+            <div class="summary">
+                Motivated and detail-oriented Computer Science engineering student seeking internship opportunities...
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+                <h3>B.E – Computer Science</h3>
+                <div class="meta">Malnad College of Engineering | CGPA: 8.0</div>
+            </div>
+            <div class="education-item">
+                <h3>PUC</h3>
+                <div class="meta">Brigade PU College | 76%</div>
+            </div>
+            <div class="education-item">
+                <h3>SSLC</h3>
+                <div class="meta">CKS School | 90%</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Programming</h4>
+                    <ul><li>C, C++</li><li>Java</li><li>Python</li><li>JavaScript</li></ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Web</h4>
+                    <ul><li>HTML, CSS</li></ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Database</h4>
+                    <ul><li>MySQL</li></ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Tools</h4>
+                    <ul><li>Git, GitHub</li><li>VS Code</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Internships / Workshops</h2>
+            <div class="workshop-item">
+                <h3>Workshop on Python Programming</h3>
+                <div class="meta">Malnad College Of Engineering</div>
+            </div>
+            <div class="workshop-item">
+                <h3>IoT Bootcamp</h3>
+                <div class="meta">Hands-on training with sensors & Arduino</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Achievements</h2>
+            <ul class="achievements-list">
+                <li>🏆 Won <strong>3rd Prize</strong> in <strong>National Level IUCEE Hackathon 2024</strong></li>
+                <li>📚 Completed NPTEL courses in <strong>Cloud Computing</strong> and <strong>Competitive Programming</strong></li>
+                <li>🎓 Secured distinction in college academics</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Projects</h2>
+            <div class="project-item">
+                <h3>1. Portable ECG Monitoring System</h3>
+                <div class="meta">Team Project – 4 Members</div>
+                <ul>
+                    <li>Designed dashboard for waveforms</li>
+                    <li>Responsible for data visualization</li>
+                </ul>
+            </div>
+
+            <div class="project-item">
+                <h3>2. Smart Door Lock Using RFID</h3>
+                <ul>
+                    <li>RFID authentication system</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Hobbies & Interests</h2>
+            <div class="hobbies-list">
+                <div class="hobby-item">
+                    <strong>🎵 Singing & Classical Music Enthusiast</strong> – Passionate about Indian classical and devotional music; actively practice traditional singing forms connected with ancient arts and spiritual heritage.
+                </div>
+                <div class="hobby-item">
+                    <strong>🏛️ Cultural & Ancient Arts Appreciation</strong> – Deep interest in exploring ancient Indian art forms, temple architecture, mythology, and traditional knowledge systems.
+                </div>
+                <div class="hobby-item">
+                    <strong>📸 Photography</strong> – Enjoy creative photography, especially nature, cultural events, and architectural subjects; skilled in capturing aesthetic compositions.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Soft Skills</h2>
+            <div class="soft-skills">
+                <span>Communication</span>
+                <span>Problem Solving</span>
+                <span>Teamwork</span>
+                <span>Leadership</span>
+                <span>Time Management</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Languages</h2>
+            <div class="languages-list">
+                <span>English</span>
+                <span>Hindi</span>
+                <span>Kannada</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Declaration</h2>
+            <div class="declaration">
+                I hereby declare that the above information is true to the best of my knowledge.
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+function downloadPDF(){
+    const element = document.getElementById("resume");
+
+    const opt = {
+        filename: "Harshini_Patel_Resume.pdf",
+        html2canvas: { scale: 3, useCORS: true },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+    };
+
+    html2pdf().set(opt).from(element).save();
+}
+</script>
+
+</body>
+</html>
